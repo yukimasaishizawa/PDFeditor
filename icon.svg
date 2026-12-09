@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="SmartMediaConverter icon">
+  <defs>
+    <linearGradient id="g" x1="20" y1="18" x2="172" y2="174" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3478f6"/>
+      <stop offset="1" stop-color="#79a9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="#f5f7fb"/>
+  <rect x="28" y="28" width="136" height="136" rx="34" fill="url(#g)"/>
+  <path d="m96 48 10.5 27.5L134 86l-27.5 10.5L96 124 85.5 96.5 58 86l27.5-10.5L96 48Z" fill="#fff"/>
+</svg>
