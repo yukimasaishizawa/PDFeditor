@@ -1,206 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f7fb" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="SmartMediaConverter" />
-    <meta
-      name="description"
-      content="SmartMediaConverter converts pictures, documents, movies, music, and archives locally in your browser."
-    />
-    <link rel="manifest" href="manifest.webmanifest?v=2" />
-    <title>SmartMediaConverter — private, local file conversion</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fb">
+  <title>PDFeditor — private file tools</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="PDFeditor home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>PDFeditor</span>
+      </a>
+      <div class="privacy-pill"><span class="privacy-dot"></span> Runs locally in your browser</div>
+    </header>
 
-  <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="#top" aria-label="SmartMediaConverter home">
-          <span class="brand-logo" aria-hidden="true"><span>✦</span></span>
-          <span>SmartMedia<span class="brand-accent">Converter</span></span>
-        </a>
-        <div class="privacy-pill">
-          <span class="status-dot"></span>
-          Files stay on your device
+    <main>
+      <section class="hero">
+        <p class="eyebrow">PRIVATE FILE TOOLS</p>
+        <h1>Make PDFs work<br><em>your way.</em></h1>
+        <p class="hero-copy">Split, merge, and convert files without sending them anywhere. Simple tools for the files on your desk.</p>
+      </section>
+
+      <section class="workspace" aria-label="PDF editor workspace">
+        <div class="upload-card" id="dropZone" tabindex="0">
+          <div class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3"/></svg></div>
+          <h2>Drop your files here</h2>
+          <p>PDFs and images, up to 50 MB each</p>
+          <button class="button button-dark" id="browseButton" type="button">Choose files <span>⌘</span></button>
+          <input id="fileInput" type="file" accept="application/pdf,image/png,image/jpeg,image/jpg,image/heic,image/webp" multiple hidden>
+          <p class="upload-note">Your files never leave this device.</p>
         </div>
-      </header>
 
-      <main id="top">
-        <section class="hero">
-          <div class="hero-copy">
-            <p class="eyebrow">FAST. PRIVATE. IN YOUR BROWSER.</p>
-            <h1>Change formats.<br /><em>Keep control.</em></h1>
-            <p class="hero-text">
-              Convert your media and documents locally — no uploads, no
-              accounts, no waiting for a server.
-            </p>
-            <div class="hero-stats">
-              <div><strong>100%</strong><span>local processing</span></div>
-              <div><strong>5</strong><span>file categories</span></div>
-              <div><strong>0</strong><span>files uploaded</span></div>
-            </div>
+        <div class="mode-panel">
+          <div class="section-heading"><div><p class="eyebrow">WHAT DO YOU WANT TO DO?</p><h2>Choose a tool</h2></div><span class="step-count">01 / 03</span></div>
+          <div class="mode-grid" role="radiogroup" aria-label="Choose a processing mode">
+            <button class="mode-card selected" data-mode="split" role="radio" aria-checked="true" type="button"><span class="mode-number">01</span><span class="mode-symbol">✂</span><strong>Split PDF</strong><small>Separate pages into files</small></button>
+            <button class="mode-card" data-mode="merge" role="radio" aria-checked="false" type="button"><span class="mode-number">02</span><span class="mode-symbol">⊕</span><strong>Merge PDF</strong><small>Join files into one PDF</small></button>
+            <button class="mode-card" data-mode="to-image" role="radio" aria-checked="false" type="button"><span class="mode-number">03</span><span class="mode-symbol">▧</span><strong>Convert to image</strong><small>Export PDF pages as JPG or PNG</small></button>
+            <button class="mode-card" data-mode="from-image" role="radio" aria-checked="false" type="button"><span class="mode-number">04</span><span class="mode-symbol">▤</span><strong>Convert to PDF</strong><small>Turn images into a PDF</small></button>
           </div>
+        </div>
 
-          <div class="hero-orbit" aria-hidden="true">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="orbit-core">
-              <span class="core-spark">✦</span><span>convert</span>
-            </div>
-            <span class="float-file file-image">IMG</span>
-            <span class="float-file file-doc">DOC</span>
-            <span class="float-file file-audio">♫</span>
-          </div>
-        </section>
+        <div class="files-panel" id="filesPanel">
+          <div class="section-heading"><div><p class="eyebrow">YOUR FILES</p><h2>Ready to process <span class="file-count" id="fileCount">0</span></h2></div><button class="text-button" id="clearButton" type="button">Clear all</button></div>
+          <div class="empty-state" id="emptyState"><span class="empty-icon">＋</span><p>No files added yet</p><small>Choose files above to get started</small></div>
+          <div class="file-list" id="fileList" aria-live="polite"></div>
+        </div>
 
-        <section class="workspace" aria-labelledby="workspace-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">YOUR WORKSPACE</p>
-              <h2 id="workspace-title">Start with a file</h2>
-            </div>
-            <span class="step-label"><b>01</b> Select &amp; convert</span>
-          </div>
+        <div class="settings-panel" id="settingsPanel">
+          <div class="section-heading"><div><p class="eyebrow">SETTINGS</p><h2 id="settingsTitle">Split points</h2></div></div>
+          <div id="settingsContent"></div>
+        </div>
 
-          <div
-            class="drop-zone"
-            id="dropZone"
-            tabindex="0"
-            role="button"
-            aria-label="Choose files to convert"
-          >
-            <input id="fileInput" type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.gif,.svg,.heic,.heif,.pdf,.docx,.doc,.xlsx,.xls,.pptx,.ppt,.txt,.md,.mp4,.mov,.webm,.mkv,.avi,.mp3,.aac,.wav,.zip,.7z,.rar,.tar,.gz" />
-            <div class="drop-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 13v4.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V13" />
-              </svg>
-            </div>
-            <h3>Drop files here</h3>
-            <p>
-              or
-              <button class="text-button" id="browseButton" type="button">
-                browse from your device
-              </button>
-            </p>
-            <span class="drop-note">Batch conversion supported · files are never uploaded</span>
-          </div>
-
-          <div class="toolbar hidden" id="toolbar">
-            <div class="file-summary">
-              <span class="summary-icon">◈</span>
-              <span id="fileCount">0 files selected</span>
-            </div>
-            <button class="outline-button" id="clearButton" type="button">
-              Clear all
-            </button>
-          </div>
-
-          <div class="queue" id="queue" aria-live="polite"></div>
-
-          <div class="conversion-panel hidden" id="conversionPanel">
-            <div class="panel-header">
-              <div>
-                <p class="eyebrow">OUTPUT SETTINGS</p>
-                <h3>Choose a target for each file</h3>
-              </div>
-              <span class="format-hint" id="formatHint">
-                Each file has its own output menu
-              </span>
-            </div>
-
-            <p class="conversion-intro">
-              PDF conversion renders every page as a separate JPG, JPEG, or PNG file. The current build also supports image, Office document, spreadsheet, text, and Markdown conversions.
-              Choose the available target beside each file.
-            </p>
-
-            <div class="audio-panel hidden" id="audioPanel">
-              <div class="audio-panel-heading">
-                <div>
-                  <p class="eyebrow">AUDIO TREATMENT</p>
-                  <h3>Shape the sound</h3>
-                </div>
-                <span class="audio-badge">LOCAL DSP</span>
-              </div>
-
-              <div class="audio-options">
-                <label class="audio-option">
-                  <input id="normalizeAudio" type="checkbox" />
-                  <span class="custom-check">✓</span>
-                  <span>
-                    <strong>Normalize volume</strong>
-                    <small>Bring the overall level up evenly without clipping.</small>
-                  </span>
-                </label>
-                <label class="audio-option">
-                  <input id="limitAudio" type="checkbox" />
-                  <span class="custom-check">✓</span>
-                  <span>
-                    <strong>Use audio limiter</strong>
-                    <small>Catch peaks and prevent harsh digital clipping.</small>
-                  </span>
-                </label>
-              </div>
-
-              <label class="threshold-control" for="limiterThreshold">
-                <span>
-                  Limiter threshold
-                  <output id="thresholdValue">−6 dB</output>
-                </span>
-                <input id="limiterThreshold" type="range" min="-18" max="-1" value="-6" step="1" />
-              </label>
-              <p class="audio-note" id="audioNote">Audio processing is paused while the focused document and image converter is active.</p>
-            </div>
-
-            <button class="primary-button" id="convertButton" type="button">
-              <span>Convert selected files</span>
-              <span class="button-arrow">→</span>
-            </button>
-            <p class="support-note">
-              <span>♢</span>
-              PDF rendering and format parsing use public CDNs when needed; your file data remains in this browser.
-            </p>
-          </div>
-
-          <div class="progress-card hidden" id="progressCard">
-            <div class="progress-top">
-              <div>
-                <p class="eyebrow">CONVERSION IN PROGRESS</p>
-                <h3 id="progressTitle">Preparing your files…</h3>
-              </div>
-              <strong id="progressPercent">0%</strong>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
-            <p class="progress-detail" id="progressDetail">Getting everything ready</p>
-          </div>
-
-          <div class="results hidden" id="results">
-            <div class="results-header">
-              <div>
-                <p class="eyebrow">ALL DONE</p>
-                <h3>Your converted files are ready</h3>
-              </div>
-              <button class="secondary-button" id="convertMoreButton" type="button">
-                Convert more <span>＋</span>
-              </button>
-            </div>
-            <div class="result-list" id="resultList"></div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="footer">
-        <span>SmartMediaConverter</span>
-        <span>Runs entirely in your browser · Built for privacy</span>
-        <span class="footer-lock">⌁ Secure by design</span>
-      </footer>
-    </div>
-
-    <script src="index.js"></script>
-  </body>
+        <div class="action-panel">
+          <div class="status-wrap"><div class="status-line"><span class="status-dot" id="statusDot"></span><span id="statusText">Waiting for files</span><span class="status-detail" id="statusDetail"></span></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div>
+          <button class="button button-primary" id="processButton" type="button" disabled>Process files <span>→</span></button>
+        </div>
+        <div class="result-panel" id="resultPanel" hidden><div class="result-icon">✓</div><div><strong id="resultTitle">Your files are ready</strong><p id="resultText">Download your processed files.</p></div><button class="button button-dark" id="downloadButton" type="button">Download <span>↓</span></button></div>
+      </section>
+    </main>
+    <footer><span>PDFeditor</span><span>Local-first file tools · No uploads · Open source ready</span></footer>
+  </div>
+  <script src="./index.js"></script>
+</body>
 </html>

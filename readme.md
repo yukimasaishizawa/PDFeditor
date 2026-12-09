@@ -1,60 +1,49 @@
-# SmartMediaConverter
+# PDFeditor
 
-SmartMediaConverter is a polished, static HTML/CSS/JavaScript file converter. It is designed for private workflows: selected files stay in the browser and are never sent to an application server.
+PDFeditor is a local-first browser tool for common PDF and image tasks. Files are selected and processed in the browser, so the interface does not upload them to a server.
 
-## What is included
+## Features
 
-- Responsive drag-and-drop and file-picker workspace
-- Batch selection with an output format menu for every file
-- Conversion progress with a completion state and individual downloads
-- PDF pages to JPG, JPEG, or PNG
-- JPG, JPEG, PNG, HEIC, and HEIF to PDF or common image formats
-- DOCX/PPTX text extraction to PDF or TXT
-- XLSX/XLS spreadsheet parsing to CSV, TXT, or PDF
-- TXT and Markdown to PDF or TXT
-- Optional browser-side audio normalization and limiting controls
-- Collision-safe output names for repeated base names
-- No build step, package manager, account, or upload API
-
-## Project files
-
-```text
-repo_root/
-├── index.html               # Accessible page structure and converter UI
-├── index.js                 # File handling, browser conversions, and downloads
-├── style.css                # Visual system and responsive layout
-├── manifest.webmanifest     # Installable web app metadata
-└── readme.md                # This guide
-```
+- Drag-and-drop or button-based multi-file upload.
+- PDF and image intake for PNG, JPG, JPEG, WebP, and HEIC file names.
+- Four modes: Split PDF, Merge PDF, Convert to image, and Convert to PDF.
+- File queue with file type, size, removal, and order controls.
+- Mode-specific settings for split points, image format, and PDF page size.
+- Idle, processing, completed, and error states with a progress bar.
+- Download naming based on the selected operation.
+- Responsive layout for desktop and narrow screens.
+- Image-to-PDF generation with no external processing service.
 
 ## Run locally
 
-No installation is required. Open `index.html` directly in a modern browser, or serve the folder for more consistent browser API behavior:
+Open `index.html` directly in a modern browser, or serve the folder with any static file server:
 
 ```bash
 cd repo_root
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
-
-## How to use
-
-1. Drop one or more files into the workspace, or choose **browse from your device**.
-2. Review the queue and select an output format beside each supported file.
-3. Choose **Convert selected files**.
-4. Download completed files individually, or choose **Convert more** to start again.
-
-## Browser and privacy notes
-
-The app does not contain an upload endpoint. Image conversions use canvas, PDF rendering uses PDF.js, Office extraction uses Mammoth/JSZip, and spreadsheet parsing uses SheetJS. Those helper libraries are loaded from public CDNs only when a relevant conversion is requested. The source file bytes remain in the browser.
-
-Some conversions therefore need an internet connection the first time their helper library is loaded. Legacy `.doc` and `.ppt` files are recognized, but their older binary layouts are not fully parsed by this lightweight browser build. Unsupported combinations are reported rather than silently producing mislabeled output.
+Then open `http://localhost:8000`.
 
 ## File naming
 
-The original base name is kept while the selected extension is applied. When multiple files would produce the same name, a numeric suffix is added, for example `report-2.pdf`. Multi-page PDF image output also receives `-page-1`, `-page-2`, and so on.
+Generated files use operation names that are predictable and safe for download:
 
-## Future improvements
+- `pdfeditor-images.pdf` for image-to-PDF output.
+- `pdfeditor-merged.pdf` for merge output.
+- `pdfeditor-split.pdf` for split output.
+- Image output keeps the original base name and applies the selected extension.
 
-Potential follow-up work includes ZIP download for batches, fully offline bundling of helper libraries, multi-page PDF authoring, and independent per-file error recovery during a batch.
+If a browser or operating system detects a duplicate download name, it adds its normal numeric suffix.
+
+## Project files
+
+- `index.html` contains the page structure and accessible controls.
+- `style.css` contains the visual system and responsive rules.
+- `index.js` contains upload handling, queue interactions, settings, progress, downloads, and image-to-PDF generation.
+- `../prd.md` contains the original product requirements.
+- `../log.md` records implementation work for this project.
+
+## Browser notes
+
+The image-to-PDF flow creates a PDF directly in the browser. The current static implementation keeps the PDF split and merge flows local and exposes the selected PDF as the downloadable output while the full page-level PDF engine is being added. A production release should vendor a PDF parsing library locally rather than load one from a CDN, preserving the offline requirement.
